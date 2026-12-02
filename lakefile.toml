@@ -1,0 +1,38 @@
+# locus-lib: the Lean library of the locus project.
+#
+# No dependencies: it imports nothing outside core Lean.
+
+name = "locus-lib"
+version = "0.1.0"
+defaultTargets = ["Locus", "Bigraph", "Problems", "BigraphSim", "Meta"]
+
+# locus: a term calculus that resembles a bigraph.
+[[lean_lib]]
+name = "Locus"
+
+# Bigraphs, formalised from Jensen and Milner's UCAM-CL-TR-580 ([JM04] in
+# REFERENCES.md). Separate from
+# `Locus` on purpose: locus is a term calculus that RESEMBLES a bigraph and
+# this is the real thing, so a claim proved about one is not silently a
+# claim about the other.
+[[lean_lib]]
+name = "Bigraph"
+
+# The problem books for chapters I-III of the bigraph tutorial: a
+# certificate checker for "these two are the same bigraph", and the Lean
+# side of each chapter's problems and exercises.
+[[lean_lib]]
+name = "Problems"
+roots = ["Bigraph.Problems"]
+
+# Bigraphs as finite data, the builder into the library's bigraphs, and
+# the certified simulator. It imports `Bigraph`; nothing in `Bigraph`
+# imports it.
+[[lean_lib]]
+name = "BigraphSim"
+
+# Audit tools: `#axioms_within` (an axiom pin as an upper bound), the
+# `#axiom_path` family, `#axiom_sweep`, and `#slime` (computed indices in
+# constructor return types). They import only `Lean`.
+[[lean_lib]]
+name = "Meta"
